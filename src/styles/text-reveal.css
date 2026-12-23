@@ -1,0 +1,6 @@
+/* Apenas textos fora da tela aguardam a entrada. */
+.text-reveal-pending { opacity: 0; }
+.text-reveal-pending:focus, .text-reveal-pending:focus-within { opacity: 1; }
+@media (prefers-reduced-motion: reduce), print {
+  .text-reveal-pending { opacity: 1; }
+}

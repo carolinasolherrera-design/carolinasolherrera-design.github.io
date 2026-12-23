@@ -1,0 +1,11 @@
+.card-reveal-pending {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .card-reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+}

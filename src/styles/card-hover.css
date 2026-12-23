@@ -1,0 +1,71 @@
+/* O fundo do card e a mídia respondem ao hover sem mover o card. */
+body .home-page main .home-project-card,
+body .home-page main .other-case {
+  transition: background-color 0.25s ease, filter 0.25s ease;
+}
+body .home-page main .home-project-card,
+body .home-page main .home-project-card:is(:hover, :focus-within) {
+  background-color: var(--card-color);
+}
+body .home-page main .other-case,
+body .home-page main .other-case:is(:hover, :focus-within) {
+  background-color: var(--other-color);
+}
+
+body .home-page main :is(.case-image, .other-case-media) {
+  overflow: hidden;
+}
+body .home-page main :is(.case-image img, .other-case-image) {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body .home-page main :is(.home-project-card, .other-case) .home-arrow,
+body .home-page main :is(.home-project-card, .other-case):is(:hover, :focus-within) .home-arrow,
+body .home-page main :is(.home-project-card, .other-case):not(:hover):not(:focus-within) .home-arrow {
+  z-index: 1;
+  background: #fff;
+  color: #1a1a1a;
+  transition: background-color 0.25s ease, color 0.25s ease,
+              transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body .home-page main :is(.home-project-card, .other-case) .home-arrow svg {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body .home-page main .home-project-card:hover {
+    background-color: color-mix(in srgb, var(--card-color) 95%, black);
+  }
+  body .home-page main .other-case:hover {
+    background-color: color-mix(in srgb, var(--other-color) 95%, black);
+  }
+  body .home-page main :is(.home-project-card, .other-case):hover :is(.case-image img, .other-case-image) {
+    transform: scale(1.03);
+  }
+  body .home-page main :is(.home-project-card, .other-case):hover .home-arrow,
+  body .home-page main :is(.home-project-card, .other-case) .home-arrow:hover {
+    background: #1a1a1a;
+    color: #fff;
+  }
+  body .home-page main :is(.home-project-card, .other-case):hover .home-arrow svg {
+    transform: translateX(2px);
+  }
+}
+
+body .home-page main :is(.home-project-card, .other-case):has(:focus-visible) .home-arrow {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .home-page main :is(.home-project-card, .other-case),
+  body .home-page main :is(.case-image img, .other-case-image),
+  body .home-page main :is(.home-project-card, .other-case) .home-arrow,
+  body .home-page main :is(.home-project-card, .other-case) .home-arrow svg {
+    transition: none;
+  }
+  body .home-page main :is(.home-project-card, .other-case):hover :is(.case-image img, .other-case-image),
+  body .home-page main :is(.home-project-card, .other-case):hover .home-arrow svg {
+    transform: none;
+  }
+}

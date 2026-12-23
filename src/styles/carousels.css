@@ -1,0 +1,61 @@
+/* Trilhos horizontais com espaço de alinhamento nas extremidades. */
+.types-section {
+  --carousel-inset: clamp(24px, 5vw, 80px);
+  padding-inline: 0;
+  overflow: visible;
+}
+.types-section .section-title {
+  padding-inline: var(--carousel-inset);
+}
+.types-section .types-track {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding-inline: max(var(--carousel-inset), calc((100vw - 1600px) / 2 + var(--carousel-inset)));
+  scroll-padding-inline: max(var(--carousel-inset), calc((100vw - 1600px) / 2 + var(--carousel-inset)));
+}
+.types-section .type-card {
+  flex-basis: calc((min(100vw, 1600px) - 2 * var(--carousel-inset) - 120px) / 3);
+}
+.case-page > main > .case-timeline {
+  padding-inline: 0;
+}
+.case-page .timeline-heading {
+  padding-inline: var(--case-text-inset);
+}
+.case-page .case-phases {
+  width: 100%;
+  margin-inline: 0;
+  padding-inline: var(--case-text-inset);
+  scroll-padding-inline: var(--case-text-inset);
+}
+.types-section .types-track,
+.case-page .case-phases {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}
+/* A Home reserva espaço para o hover sem deslocar os cases. */
+.types-section .types-track {
+  padding-block: 12px;
+  margin-block: -12px;
+}
+.case-page .case-phases {
+  padding-block: 0;
+  margin-block: 128px 0;
+}
+.types-track::-webkit-scrollbar,
+.case-phases::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .types-section .type-card {
+    flex-basis: calc((100vw - 2 * var(--carousel-inset) - 100px) / 2);
+  }
+}
+@media (max-width: 700px) {
+  .types-section { --carousel-inset: 16px; }
+  .types-section .type-card { flex-basis: 82vw; }
+}
